@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paddy Plant Disease Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2e7d32;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            margin: 10px 0;
+        }
+        img {
+            width: 250px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f1f8e9;
+            border-radius: 8px;
+        }
+        .disease {
+            color: red;
+            font-weight: bold;
+        }
+        .cure {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Paddy Plant Disease Detection</h1>
+
+<div class="container">
+    <input type="file" accept="image/*" onchange="loadImage(event)">
+    <br>
+    <img id="preview" style="display:none;">
+    
+    <div class="result" id="output" style="display:none;">
+        <p class="disease" id="diseaseName"></p>
+        <p class="cure" id="cureText"></p>
+    </div>
+</div>
+
+<script>
+    function loadImage(event) {
+        const image = document.getElementById("preview");
+        image.src = URL.createObjectURL(event.target.files[0]);
+        image.style.display = "block";
+
+        // Fake AI prediction logic (demo)
+        predictDisease();
+    }
+
+    function predictDisease() {
+        const diseases = [
+            {
+                name: "Bacterial Leaf Blight",
+                cure: "Use resistant varieties and apply copper-based bactericides."
+            },
+            {
+                name: "Brown Spot Disease",
+                cure: "Apply fungicides like Mancozeb and maintain proper irrigation."
+            },
+            {
+                name: "Leaf Smut",
+                cure: "Remove infected plants and apply sulfur-based fungicides."
+            },
+            {
+                name: "Healthy Paddy Plant",
+                cure: "No disease detected. Maintain proper nutrition and watering."
+            }
+        ];
+
+        // Random prediction for demo purpose
+        const result = diseases[Math.floor(Math.random() * diseases.length)];
+
+        document.getElementById("output").style.display = "block";
+        document.getElementById("diseaseName").innerText =
+            "Detected Disease: " + result.name;
+        document.getElementById("cureText").innerText =
+            "Cure: " + result.cure;
+    }
+</script>
+
+</body>
+</html>
